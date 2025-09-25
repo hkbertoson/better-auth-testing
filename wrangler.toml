@@ -1,0 +1,35 @@
+# For more details on how to configure Wrangler, refer to:
+# https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "better-auth-testing"
+main = "src/index.ts"
+compatibility_date = "2025-03-01"
+compatibility_flags = ["nodejs_compat"]
+
+[observability]
+enabled = true
+
+[placement]
+mode = "smart"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "better-auth-testing-db"
+database_id = "224f2c25-1e34-4707-be64-ef5eb117bb04"
+migrations_dir = "drizzle"
+remote = true
+
+[[kv_namespaces]]
+binding = "KV"
+id = "3118dd1dcfe44f4785848196e582fe3f"
+[[r2_buckets]]
+binding = "R2_BUCKET"
+bucket_name = "better-auth-testing-files"
+
+
+# To protect the database id, kv id, r2 bucket name, we ignore this
+# file when committing to the repo by running once:
+# git update-index --assume-unchanged wrangler.toml
+#
+# Put back in git if you need to commit this file:
+# git update-index --no-assume-unchanged wrangler.toml
